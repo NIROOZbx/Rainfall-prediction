@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainfall Prediction - Weather App</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='rainfall.css') }}">
+</head>
+<body>
+    <!-- Rain animation container will be added by JavaScript when needed -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-cloud-sun-rain me-2"></i>Weather & Rainfall Prediction
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/rainfall">Rainfall Prediction</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h2 class="card-title text-center mb-4">Custom Rainfall Prediction</h2>
+                        <p class="text-center mb-4">
+                            Enter weather parameters to predict the likelihood of rain
+                        </p>
+                        
+                        <form id="rainfallForm" class="mb-4">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="temperatureInput" placeholder="Temperature" min="-50" max="60" step="0.1" required>
+                                        <label for="temperatureInput">Temperature (°C)</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="humidityInput" placeholder="Humidity" min="0" max="100" step="1" required>
+                                        <label for="humidityInput">Humidity (%)</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-floating">
+                                        <input type="number" class="form-control" id="pressureInput" placeholder="Pressure" min="900" max="1100" step="0.1" required>
+                                        <label for="pressureInput">Pressure (hPa)</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-cloud-rain me-2"></i>Predict Rainfall
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="customPredictionLoading" class="text-center d-none">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Processing prediction...</p>
+                        </div>
+                        
+                        <div id="customPredictionError" class="alert alert-danger d-none" role="alert"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="customPredictionResults" class="row mb-4 d-none">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="card-title text-center mb-3">Prediction Results</h3>
+                        
+                        <div class="text-center mb-4">
+                            <div class="prediction-icon mb-3">
+                                <i id="customRainIcon" class="fas fa-5x"></i>
+                            </div>
+                            <h4 id="customPredictionText" class="mb-2"></h4>
+                            <p id="customProbabilityText" class="fs-5"></p>
+                        </div>
+                        
+                        <div class="progress mb-4">
+                            <div id="customProbabilityBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-8 offset-md-2">
+                                <div class="chart-container" style="position: relative; height:250px;">
+                                    <canvas id="predictionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="card-title text-center mb-4">How It Works</h3>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="p-3">
+                                    <i class="fas fa-database fa-3x mb-3 text-primary"></i>
+                                    <h5>Data Collection</h5>
+                                    <p class="text-muted">Historical weather data is used to train our model</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="p-3">
+                                    <i class="fas fa-brain fa-3x mb-3 text-primary"></i>
+                                    <h5>Machine Learning</h5>
+                                    <p class="text-muted">Advanced algorithms analyze patterns in weather parameters</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="p-3">
+                                    <i class="fas fa-chart-line fa-3x mb-3 text-primary"></i>
+                                    <h5>Prediction</h5>
+                                    <p class="text-muted">The model predicts rainfall based on provided parameters</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-10 offset-md-1">
+                                <div class="alert alert-info">
+                                    <h5 class="alert-heading"><i class="fas fa-info-circle me-2"></i>About the Prediction</h5>
+                                    <p>Our rainfall prediction model uses Random Forest classification algorithm trained on historical weather data. The model analyzes three key parameters:</p>
+                                    <ul>
+                                        <li><strong>Temperature:</strong> Measured in Celsius (°C)</li>
+                                        <li><strong>Humidity:</strong> Percentage of moisture in the air (%)</li>
+                                        <li><strong>Pressure:</strong> Atmospheric pressure in hectopascals (hPa)</li>
+                                    </ul>
+                                    <p class="mb-0">Based on these parameters, the model calculates the probability of rainfall.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-cloud-sun-rain me-2"></i>Weather & Rainfall Prediction</h5>
+                    <p class="text-muted">
+                        Get accurate weather information and rainfall predictions based on machine learning.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Powered by OpenWeather API</p>
+                    <p class="text-muted">Using machine learning to predict rainfall</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

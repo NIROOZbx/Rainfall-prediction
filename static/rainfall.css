@@ -1,0 +1,259 @@
+/* Custom Styles for Weather & Rainfall Prediction App */
+
+/* General styling */
+body {
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background-color: #132330;
+    background-image: linear-gradient(to bottom, rgba(19, 35, 48, 0.9) 0%, rgba(19, 35, 48, 1) 100%);
+}
+
+footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar {
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    background-color: rgba(33, 37, 41, 0.8) !important;
+}
+
+.navbar-brand, .nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #0D6EFD !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #0D6EFD;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+/* Weather icon styling */
+.weather-icon {
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Prediction icon styling */
+.prediction-icon {
+    font-size: 4rem;
+    margin: 1rem 0;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Card styling */
+.card {
+    transition: all 0.3s ease-in-out;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    background-color: rgba(33, 37, 41, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* Form styling */
+.form-control, .btn {
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.3);
+}
+
+.btn {
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0D6EFD, #0a58ca);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+    background: linear-gradient(135deg, #0a58ca, #084298);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #20c997, #198754);
+    border: none;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(32, 201, 151, 0.4);
+    background: linear-gradient(135deg, #198754, #146c43);
+}
+
+/* Custom progress bar height */
+.progress {
+    height: 1.5rem;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-image: linear-gradient(135deg, rgba(13, 110, 253, 0.8), rgba(13, 110, 253, 1));
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.5);
+}
+
+.progress-bar.bg-success {
+    background-image: linear-gradient(135deg, rgba(32, 201, 151, 0.8), rgba(32, 201, 151, 1));
+    box-shadow: 0 0 10px rgba(32, 201, 151, 0.5);
+}
+
+/* Chart container styling */
+.chart-container {
+    margin-top: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .weather-icon {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+}
+
+/* Icon colors with glow effects */
+.fa-sun,
+.fa-temperature-high {
+    color: #FFC107;
+    text-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
+}
+
+.fa-cloud,
+.fa-cloud-rain,
+.fa-water {
+    color: #0D6EFD;
+    text-shadow: 0 0 15px rgba(13, 110, 253, 0.5);
+}
+
+.fa-tachometer-alt {
+    color: #6C757D;
+    text-shadow: 0 0 15px rgba(108, 117, 125, 0.5);
+}
+
+.fa-umbrella {
+    color: #DC3545;
+    text-shadow: 0 0 15px rgba(220, 53, 69, 0.5);
+}
+
+/* Animation for loading spinners */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.25rem;
+}
+
+/* Custom status colors with glow */
+.rain-status-high {
+    color: #dc3545;
+    text-shadow: 0 0 20px rgba(220, 53, 69, 0.7);
+}
+
+.rain-status-medium {
+    color: #fd7e14;
+    text-shadow: 0 0 20px rgba(253, 126, 20, 0.7);
+}
+
+.rain-status-low {
+    color: #20c997;
+    text-shadow: 0 0 20px rgba(32, 201, 151, 0.7);
+}
+
+.rain-status-none {
+    color: #0dcaf0;
+    text-shadow: 0 0 20px rgba(13, 202, 240, 0.7);
+}
+
+/* Rain Animation */
+.rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.raindrop {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(13, 110, 253, 0.6));
+    border-radius: 0 0 5px 5px;
+    animation: rain-fall linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes rain-fall {
+    0% {
+        transform: translateY(-100px);
+    }
+    100% {
+        transform: translateY(calc(100vh + 100px));
+    }
+}
